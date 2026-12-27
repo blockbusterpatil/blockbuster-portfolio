@@ -615,7 +615,37 @@ nav {
         transition-duration: 0.01ms !important;
     }
 }
+/* JJK TEAM - bottom-right decoration */
+.jjk-team-image {
+    position: fixed;
+    right: 22px;
+    bottom: 12px;
+    width: 180px;
+    max-width: 25vw;
+    height: auto;
+    z-index: 100;
+    object-fit: contain;
+    filter: drop-shadow(2px 4px 5px rgba(80, 48, 18, 0.2));
+    pointer-events: none;
+    animation: jjkFloat 3s ease-in-out infinite;
+}
 
+@keyframes jjkFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+@media (max-width: 600px) {
+    .jjk-team-image {
+        width: 115px;
+        right: 8px;
+        bottom: 8px;
+    }
+}
 </style>
 </head>
 
@@ -778,6 +808,10 @@ nav {
 <div class="scroll-hint">
     ✦ Scroll to explore my adventures ✦
 </div>
-
+<img
+  src="jjk-team.png"
+  alt="Gojo, Megumi, Nobara and Yuji"
+  class="jjk-team-image"
+>
 </body>
 </html>
