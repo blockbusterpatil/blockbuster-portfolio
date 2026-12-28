@@ -106,8 +106,10 @@ body::before {
         transform: translateY(0) translateX(0);
         opacity: 0;
     }
+
     20% { opacity: 0.5; }
     80% { opacity: 0.4; }
+
     100% {
         transform: translateY(-110vh) translateX(35px);
         opacity: 0;
@@ -540,7 +542,229 @@ nav {
     }
 }
 
-/* MOBILE */
+/* INTERACTIVE ANIME-INSPIRED FLASHCARDS */
+
+.flashcard-section {
+    max-width: 1250px;
+    margin: 50px auto;
+    padding: 45px 25px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.flashcard-heading {
+    font-family: 'Playfair Display', serif;
+    color: #654426;
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.flashcard-subtitle {
+    color: #99703e;
+    font-size: 14px;
+    margin-bottom: 35px;
+}
+
+.flashcard-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* CARD STRUCTURE */
+
+.flip-card {
+    height: 320px;
+    width: 100%;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.flip-card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    transition: transform 0.8s ease;
+}
+
+.flip-card.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    border: 2px solid #b58a4d;
+    border-radius: 12px;
+
+    background: linear-gradient(145deg, #fff0cc, #e6c991);
+
+    box-shadow: 0 10px 25px rgba(86,57,28,0.15);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+.flip-card-front {
+    color: #654426;
+    transform: rotateY(0deg);
+}
+
+.flip-card-front h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    margin: 15px 0;
+}
+
+.card-symbol {
+    font-size: 42px;
+    color: #a77a37;
+}
+
+.flip-card-front p,
+.flip-card-back p {
+    color: #795a35;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.flip-card-back {
+    transform: rotateY(180deg);
+    border-style: dashed;
+    overflow: hidden;
+}
+
+.flip-card-back h3 {
+    font-family: 'Playfair Display', serif;
+    color: #654426;
+    margin-bottom: 15px;
+}
+
+/* HOBBIES */
+
+.hobby-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.hobby-list span {
+    padding: 8px 11px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.4);
+    border: 1px solid rgba(181,138,77,0.4);
+    color: #795a35;
+    font-size: 12px;
+}
+
+/* MY EXPERIENCES */
+
+.experience-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+    text-align: left;
+}
+
+.experience-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 5px 7px;
+
+    background: rgba(255,255,255,0.3);
+    border-radius: 9px;
+    border: 1px solid rgba(181,138,77,0.4);
+}
+
+.experience-item > span {
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.experience-item strong {
+    color: #654426;
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+}
+
+.experience-item p {
+    font-size: 9px;
+    line-height: 1.3;
+    margin-top: 3px;
+    color: #795a35;
+}
+
+.flip-card-back:has(.experience-list) {
+    padding: 12px;
+}
+
+.flip-card-back:has(.experience-list) h3 {
+    margin-bottom: 8px;
+    font-size: 20px;
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* JJK TEAM - BOTTOM-RIGHT DECORATION */
+
+.jjk-team-image {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    width: 125px;
+    max-width: 20vw;
+    height: auto;
+    z-index: 1000;
+    object-fit: contain;
+    filter: drop-shadow(2px 4px 5px rgba(80,48,18,0.2));
+    pointer-events: none;
+    animation: jjkFloat 3s ease-in-out infinite;
+}
+
+@keyframes jjkFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 950px) {
+
+    .flashcard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
 
 @media (max-width: 800px) {
 
@@ -603,161 +827,28 @@ nav {
     }
 }
 
+@media (max-width: 550px) {
 
-/* INTERACTIVE ANIME-INSPIRED FLASHCARDS */
-
-.flip-card {
-    height: 320px;
-    perspective: 1000px;
-    cursor: pointer;
-}
-
-.flip-card-inner {
-    width: 100%;
-    height: 100%;
-    position: relative;
-    transform-style: preserve-3d;
-    -webkit-transform-style: preserve-3d;
-    transition: transform 0.8s ease;
-}
-
-.flip-card.flipped .flip-card-inner {
-    transform: rotateY(180deg);
-}
-
-.flip-card-front,
-.flip-card-back {
-    position: absolute;
-    inset: 0;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-    border: 2px solid #b58a4d;
-    border-radius: 12px;
-    background: linear-gradient(145deg, #fff0cc, #e6c991);
-    box-shadow: 0 10px 25px rgba(86,57,28,0.15);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-}
-
-.flip-card-front {
-    color: #654426;
-    transform: rotateY(0deg);
-}
-
-.flip-card-front h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 27px;
-    margin: 15px 0;
-}
-
-.card-symbol {
-    font-size: 42px;
-    color: #a77a37;
-}
-
-.flip-card-front p,
-.flip-card-back p {
-    color: #795a35;
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-.flip-card-back {
-    transform: rotateY(180deg);
-    border-style: dashed;
-}
-
-.flip-card-back h3 {
-    font-family: 'Playfair Display', serif;
-    color: #654426;
-    margin-bottom: 15px;
-}
-
-/* MY EXPERIENCES */
-
-.experience-list {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    width: 100%;
-    text-align: left;
-}
-
-.experience-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 9px;
-    padding: 7px 9px;
-    background: rgba(255, 255, 255, 0.3);
-    border-radius: 9px;
-    border: 1px solid rgba(181, 138, 77, 0.4);
-}
-
-.experience-item > span {
-    font-size: 19px;
-    flex-shrink: 0;
-}
-
-.experience-item strong {
-    color: #654426;
-    font-family: 'Playfair Display', serif;
-    font-size: 12px;
-}
-
-.experience-item p {
-    font-size: 10px;
-    line-height: 1.35;
-    margin-top: 3px;
-    color: #795a35;
-}
-
-/* REDUCED MOTION */
-
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
+    .flashcard-grid {
+        grid-template-columns: 1fr;
     }
-}/* JJK TEAM - bottom-right decoration */
-/* JJK TEAM - bottom-right decoration */
-.jjk-team-image {
-    position: fixed;
-    right: 12px;
-    bottom: 12px;
-    width: 125px;
-    max-width: 20vw;
-    height: auto;
-    z-index: 1000;
-    object-fit: contain;
-    filter: drop-shadow(2px 4px 5px rgba(80, 48, 18, 0.2));
-    pointer-events: none;
-    animation: jjkFloat 3s ease-in-out infinite;
-}
 
-@keyframes jjkFloat {
-    0%, 100% {
-        transform: translateY(0);
+    .flashcard-heading {
+        font-size: 28px;
     }
-    50% {
-        transform: translateY(-6px);
-    }
-}
 
-@media (max-width: 600px) {
+    .flashcard-section {
+        padding: 35px 20px;
+    }
+
     .jjk-team-image {
         width: 105px;
         right: 8px;
         bottom: 8px;
     }
 }
-    </style>
+
+</style>
 </head>
 
 <body>
@@ -928,7 +1019,11 @@ nav {
 
     <div class="flashcard-grid">
 
-        <div class="flip-card" id="hobbies" onclick="this.classList.toggle('flipped')">
+        <!-- HOBBIES CARD -->
+
+        <div class="flip-card" id="hobbies"
+             onclick="this.classList.toggle('flipped')">
+
             <div class="flip-card-inner">
 
                 <div class="flip-card-front">
@@ -937,23 +1032,29 @@ nav {
                     <p>Discover what I love doing</p>
                     <p>✦ Click to flip ✦</p>
                 </div>
-<div class="flip-card-back">
-    <h3>♡ My Hobbies ♡</h3>
 
-    <div class="hobby-list">
-        <span>💻 Coding</span>
-        <span>🎤 Singing</span>
-        <span>🎨 Art</span>
-        <span>✨ Being Creative</span>
-        <span>📚 Reading Books</span>
-        <span>🎧 Listening to Music</span>
-        <span>🎮 Playing Games</span>
-    </div>
-</div>
+                <div class="flip-card-back">
+                    <h3>♡ My Hobbies ♡</h3>
+
+                    <div class="hobby-list">
+                        <span>💻 Coding</span>
+                        <span>🎤 Singing</span>
+                        <span>🎨 Art</span>
+                        <span>✨ Being Creative</span>
+                        <span>📚 Reading Books</span>
+                        <span>🎧 Listening to Music</span>
+                        <span>🎮 Playing Games</span>
+                    </div>
+                </div>
+
             </div>
         </div>
 
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <!-- EXPERIENCES CARD -->
+
+        <div class="flip-card"
+             onclick="this.classList.toggle('flipped')">
+
             <div class="flip-card-inner">
 
                 <div class="flip-card-front">
@@ -964,14 +1065,63 @@ nav {
                 </div>
 
                 <div class="flip-card-back">
-                    <h3>My Experiences</h3>
-                    <p>Learning technology, building projects and discovering new skills.</p>
+
+                    <h3>✧ My Journey ✧</h3>
+
+                    <div class="experience-list">
+
+                        <div class="experience-item">
+                            <span>💻</span>
+                            <div>
+                                <strong>My Coding Journey</strong>
+                                <p>Exploring HTML, CSS and JavaScript while building my own websites.</p>
+                            </div>
+                        </div>
+
+                        <div class="experience-item">
+                            <span>🤖</span>
+                            <div>
+                                <strong>AI & Technology</strong>
+                                <p>Creating Mochi AI, an ESP32-powered voice assistant for a school exhibition.</p>
+                            </div>
+                        </div>
+
+                        <div class="experience-item">
+                            <span>🎮</span>
+                            <div>
+                                <strong>Game Development</strong>
+                                <p>Experimenting with 3D games using Three.js and PlayCanvas, and exploring Unity.</p>
+                            </div>
+                        </div>
+
+                        <div class="experience-item">
+                            <span>🔬</span>
+                            <div>
+                                <strong>School Projects</strong>
+                                <p>Building a Wireless Security Alarm System and exploring creative technology.</p>
+                            </div>
+                        </div>
+
+                        <div class="experience-item">
+                            <span>🌟</span>
+                            <div>
+                                <strong>Always Learning</strong>
+                                <p>Discovering new skills, solving problems and turning ideas into projects.</p>
+                            </div>
+                        </div>
+
+                    </div>
+
                 </div>
 
             </div>
         </div>
 
-        <div class="flip-card" id="projects" onclick="this.classList.toggle('flipped')">
+        <!-- PROJECTS CARD -->
+
+        <div class="flip-card" id="projects"
+             onclick="this.classList.toggle('flipped')">
+
             <div class="flip-card-inner">
 
                 <div class="flip-card-front">
@@ -983,13 +1133,19 @@ nav {
 
                 <div class="flip-card-back">
                     <h3>My Projects</h3>
-                    <p>Mochi AI, The Last House and more creative experiments!</p>
+                    <p>
+                        Mochi AI, The Last House and more creative experiments!
+                    </p>
                 </div>
 
             </div>
         </div>
 
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <!-- FAVOURITES CARD -->
+
+        <div class="flip-card"
+             onclick="this.classList.toggle('flipped')">
+
             <div class="flip-card-inner">
 
                 <div class="flip-card-front">
@@ -1001,7 +1157,9 @@ nav {
 
                 <div class="flip-card-back">
                     <h3>My Favourites</h3>
-                    <p>Anime, Jujutsu Kaisen, characters, stories and imagination!</p>
+                    <p>
+                        Anime, Jujutsu Kaisen, characters, stories and imagination!
+                    </p>
                 </div>
 
             </div>
@@ -1010,17 +1168,20 @@ nav {
     </div>
 
 </section>
-    
 
 <!-- SCROLL INVITATION -->
 
 <div class="scroll-hint">
     ✦ Scroll to explore my adventures ✦
 </div>
+
+<!-- JJK TEAM DECORATION -->
+
 <img
-  src="jjk-team.png"
-  alt="Gojo, Megumi, Nobara and Yuji"
-  class="jjk-team-image"
+    src="jjk-team.png"
+    alt="Gojo, Megumi, Nobara and Yuji"
+    class="jjk-team-image"
 >
+
 </body>
 </html>
