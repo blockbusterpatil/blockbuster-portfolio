@@ -633,7 +633,7 @@ nav {
 }
 
 .flip-card {
-    height: 260px;
+    height: 320px;
     perspective: 1000px;
     cursor: pointer;
 }
@@ -643,12 +643,12 @@ nav {
     height: 100%;
     position: relative;
     transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
     transition: transform 0.8s ease;
 }
 
 .flip-card.flipped .flip-card-inner {
     transform: rotateY(180deg);
-}
 }
 
 .flip-card-front,
@@ -656,6 +656,7 @@ nav {
     position: absolute;
     inset: 0;
     backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
     border: 2px solid #b58a4d;
     border-radius: 12px;
     background: linear-gradient(145deg, #fff0cc, #e6c991);
@@ -664,11 +665,12 @@ nav {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 25px;
+    padding: 20px;
 }
 
 .flip-card-front {
     color: #654426;
+    transform: rotateY(0deg);
 }
 
 .flip-card-front h3 {
@@ -700,29 +702,23 @@ nav {
     margin-bottom: 15px;
 }
 
-@media (max-width: 650px) {
-    .flashcard-grid {
-        grid-template-columns: 1fr;
-    }
-}
 .hobby-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    justify-content: center;
     gap: 10px;
-    margin-top: 12px;
     width: 100%;
+    margin-top: 12px;
 }
 
 .hobby-list span {
     background: rgba(255, 255, 255, 0.35);
     border: 1px solid #b58a4d;
     border-radius: 20px;
-    padding: 8px 12px;
+    padding: 8px 10px;
     color: #654426;
     font-size: 13px;
-    transition: 0.3s ease;
     text-align: center;
+    transition: 0.3s ease;
 }
 
 .hobby-list span:hover {
@@ -730,6 +726,17 @@ nav {
     color: #fff8e8;
     transform: translateY(-3px);
 }
+
+@media (max-width: 650px) {
+    .flashcard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .flashcard-section {
+        padding: 45px 18px;
+    }
+}
+
 /* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
@@ -944,7 +951,7 @@ nav {
 
     <div class="flashcard-grid">
 
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card" id="hobbies" onclick="this.classList.toggle('flipped')">
             <div class="flip-card-inner">
 
                 <div class="flip-card-front">
@@ -966,6 +973,7 @@ nav {
         <span>🎮 Playing Games</span>
     </div>
 </div>
+            </div>
         </div>
 
         <div class="flip-card" onclick="this.classList.toggle('flipped')">
@@ -986,7 +994,7 @@ nav {
             </div>
         </div>
 
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card" id="projects" onclick="this.classList.toggle('flipped')">
             <div class="flip-card-inner">
 
                 <div class="flip-card-front">
