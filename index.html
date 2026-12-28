@@ -575,7 +575,7 @@ nav {
 /* CARD STRUCTURE */
 
 .flip-card {
-    height: 320px;
+    height: 390px;
     width: 100%;
     perspective: 1000px;
     cursor: pointer;
@@ -670,12 +670,13 @@ nav {
     font-size: 12px;
 }
 
+
 /* MY EXPERIENCES */
 
 .experience-list {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 10px;
     width: 100%;
     text-align: left;
 }
@@ -683,39 +684,47 @@ nav {
 .experience-item {
     display: flex;
     align-items: flex-start;
-    gap: 9px;
-    padding: 5px 7px;
-
-    background: rgba(255,255,255,0.3);
+    gap: 10px;
+    padding: 10px;
+    background: rgba(255,255,255,0.38);
     border-radius: 9px;
     border: 1px solid rgba(181,138,77,0.4);
+    min-width: 0;
 }
 
 .experience-item > span {
-    font-size: 19px;
+    font-size: 21px;
     flex-shrink: 0;
 }
 
 .experience-item strong {
+    display: block;
     color: #654426;
     font-family: 'Playfair Display', serif;
-    font-size: 12px;
+    font-size: 13px;
+    line-height: 1.4;
 }
 
 .experience-item p {
-    font-size: 9px;
-    line-height: 1.3;
-    margin-top: 3px;
+    font-size: 11px;
+    line-height: 1.5;
+    margin-top: 4px;
     color: #795a35;
+    overflow-wrap: anywhere;
 }
 
 .flip-card-back:has(.experience-list) {
-    padding: 12px;
+    padding: 17px;
+    justify-content: flex-start;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #b58a4d transparent;
 }
 
 .flip-card-back:has(.experience-list) h3 {
-    margin-bottom: 8px;
-    font-size: 20px;
+    margin-bottom: 13px;
+    font-size: 22px;
+    flex-shrink: 0;
 }
 
 /* REDUCED MOTION */
@@ -847,7 +856,17 @@ nav {
         bottom: 8px;
     }
 }
+.flip-card {
+    height: 360px;
+}
 
+.flip-card-back {
+    padding: 18px;
+}
+
+.experience-item p {
+    font-size: 12px;
+}
 </style>
 </head>
 
@@ -1102,13 +1121,7 @@ nav {
                             </div>
                         </div>
 
-                        <div class="experience-item">
-                            <span>🌟</span>
-                            <div>
-                                <strong>Always Learning</strong>
-                                <p>Discovering new skills, solving problems and turning ideas into projects.</p>
-                            </div>
-                        </div>
+                       
 
                     </div>
 
