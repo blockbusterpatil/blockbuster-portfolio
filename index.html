@@ -646,9 +646,9 @@ nav {
     transition: transform 0.8s ease;
 }
 
-.flip-card:hover .flip-card-inner,
 .flip-card.flipped .flip-card-inner {
     transform: rotateY(180deg);
+}
 }
 
 .flip-card-front,
@@ -706,11 +706,12 @@ nav {
     }
 }
 .hobby-list {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     justify-content: center;
     gap: 10px;
     margin-top: 12px;
+    width: 100%;
 }
 
 .hobby-list span {
@@ -721,6 +722,7 @@ nav {
     color: #654426;
     font-size: 13px;
     transition: 0.3s ease;
+    text-align: center;
 }
 
 .hobby-list span:hover {
