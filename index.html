@@ -705,7 +705,29 @@ nav {
         grid-template-columns: 1fr;
     }
 }
+.hobby-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 12px;
+}
 
+.hobby-list span {
+    background: rgba(255, 255, 255, 0.35);
+    border: 1px solid #b58a4d;
+    border-radius: 20px;
+    padding: 8px 12px;
+    color: #654426;
+    font-size: 13px;
+    transition: 0.3s ease;
+}
+
+.hobby-list span:hover {
+    background: #b58a4d;
+    color: #fff8e8;
+    transform: translateY(-3px);
+}
 /* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
@@ -929,13 +951,18 @@ nav {
                     <p>Discover what I love doing</p>
                     <p>✦ Click to flip ✦</p>
                 </div>
+<div class="flip-card-back">
+    <h3>♡ My Hobbies ♡</h3>
 
-                <div class="flip-card-back">
-                    <h3>My Hobbies</h3>
-                    <p>Anime, drawing, coding, creativity and exploring new ideas!</p>
-                </div>
-
-            </div>
+    <div class="hobby-list">
+        <span>💻 Coding</span>
+        <span>🎤 Singing</span>
+        <span>🎨 Art</span>
+        <span>✨ Being Creative</span>
+        <span>📚 Reading Books</span>
+        <span>🎧 Listening to Music</span>
+    </div>
+</div>
         </div>
 
         <div class="flip-card" onclick="this.classList.toggle('flipped')">
