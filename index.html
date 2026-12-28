@@ -603,34 +603,8 @@ nav {
     }
 }
 
+
 /* INTERACTIVE ANIME-INSPIRED FLASHCARDS */
-
-.flashcard-section {
-    max-width: 1150px;
-    margin: 80px auto;
-    padding: 60px 30px;
-    text-align: center;
-}
-
-.flashcard-heading {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(32px, 5vw, 48px);
-    color: #654426;
-    margin-bottom: 12px;
-}
-
-.flashcard-subtitle {
-    font-family: 'Caveat', cursive;
-    font-size: 24px;
-    color: #a77a37;
-    margin-bottom: 40px;
-}
-
-.flashcard-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px;
-}
 
 .flip-card {
     height: 320px;
@@ -702,39 +676,42 @@ nav {
     margin-bottom: 15px;
 }
 
-.hobby-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+/* MY EXPERIENCES */
+
+.experience-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
     width: 100%;
-    margin-top: 12px;
+    text-align: left;
 }
 
-.hobby-list span {
-    background: rgba(255, 255, 255, 0.35);
-    border: 1px solid #b58a4d;
-    border-radius: 20px;
-    padding: 8px 10px;
+.experience-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 7px 9px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 9px;
+    border: 1px solid rgba(181, 138, 77, 0.4);
+}
+
+.experience-item > span {
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.experience-item strong {
     color: #654426;
-    font-size: 13px;
-    text-align: center;
-    transition: 0.3s ease;
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
 }
 
-.hobby-list span:hover {
-    background: #b58a4d;
-    color: #fff8e8;
-    transform: translateY(-3px);
-}
-
-@media (max-width: 650px) {
-    .flashcard-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .flashcard-section {
-        padding: 45px 18px;
-    }
+.experience-item p {
+    font-size: 10px;
+    line-height: 1.35;
+    margin-top: 3px;
+    color: #795a35;
 }
 
 /* REDUCED MOTION */
