@@ -870,7 +870,105 @@ nav {
         font-size: 12px;
     }
 }
+/* NOBARA FAVOURITES CARD */
 
+.favourites-back {
+    padding: 15px;
+    overflow: hidden;
+}
+
+.favourites-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    height: 100%;
+}
+
+.favourites-character {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.favourites-character img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.favourites-info {
+    flex: 1;
+    padding: 15px;
+    background: rgba(190, 157, 103, 0.18);
+    border: 1px solid #a88959;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.favourites-info h3 {
+    font-family: 'Playfair Display', serif;
+    color: #70451f;
+    font-size: 21px;
+    margin: 8px 0;
+}
+
+.favourites-label,
+.favourites-anime {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #8b693e;
+}
+
+.favourites-info p {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #49351f;
+}
+
+.favourites-line {
+    height: 1px;
+    background: #a88959;
+    margin: 10px 0;
+}
+
+.favourites-quote {
+    font-family: 'Caveat', cursive;
+    font-size: 15px !important;
+}
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+    .favourites-layout {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .favourites-character {
+        height: 55%;
+        flex: none;
+    }
+
+    .favourites-info {
+        width: 90%;
+        padding: 8px;
+        text-align: center;
+    }
+
+    .favourites-info h3 {
+        font-size: 17px;
+    }
+
+    .favourites-info p {
+        font-size: 10px;
+    }
+}
 </style>
 </head>
 
@@ -1159,30 +1257,57 @@ nav {
         </div>
 
         <!-- FAVOURITES CARD -->
+<!-- FAVOURITES CARD -->
 
-        <div class="flip-card"
-             onclick="this.classList.toggle('flipped')">
+<div class="flip-card"
+     onclick="this.classList.toggle('flipped')">
 
-            <div class="flip-card-inner">
+    <div class="flip-card-inner">
 
-                <div class="flip-card-front">
-                    <div class="card-symbol">★</div>
-                    <h3>My Favourites</h3>
-                    <p>A collection of things I enjoy</p>
-                    <p>✦ Click to flip ✦</p>
+        <div class="flip-card-front">
+            <div class="card-symbol">★</div>
+            <h3>My Favourites</h3>
+            <p>A collection of things I enjoy</p>
+            <p>✦ Click to flip ✦</p>
+        </div>
+
+        <div class="flip-card-back favourites-back">
+
+            <div class="favourites-layout">
+
+                <div class="favourites-character">
+                    <img src="nobara.png" alt="Nobara Kugisaki">
                 </div>
 
-                <div class="flip-card-back">
-                    <h3>My Favourites</h3>
+                <div class="favourites-info">
+                    <span class="favourites-label">MY FAVOURITE CHARACTER</span>
+
+                    <h3>Nobara Kugisaki</h3>
+
+                    <p class="favourites-anime">
+                        JUJUTSU KAISEN
+                    </p>
+
+                    <div class="favourites-line"></div>
+
                     <p>
-                        Anime, Jujutsu Kaisen, characters, stories and imagination!
+                        Confident, fearless and unforgettable.
+                        Nobara brings her own strength and attitude
+                        wherever she goes.
+                    </p>
+
+                    <p class="favourites-quote">
+                        ✦ Strong spirit. Strong personality. ✦
                     </p>
                 </div>
 
             </div>
+
         </div>
 
     </div>
+</div>
+     
 
 </section>
 
