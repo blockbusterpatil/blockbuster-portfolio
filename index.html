@@ -988,6 +988,47 @@ nav {
         font-size: 10px;
     }
 }
+    /* MEGUMI - PROJECTS CARD */
+
+.projects-back {
+    position: absolute;
+    overflow: hidden;
+    padding-bottom: 125px;
+}
+
+.megumi-project-image {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+
+    width: 125px;
+    height: 155px;
+
+    object-fit: contain;
+    object-position: bottom right;
+
+    pointer-events: none;
+    filter: drop-shadow(2px 3px 5px rgba(60,40,20,0.2));
+
+    animation: megumiFloat 3s ease-in-out infinite;
+}
+
+@keyframes megumiFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@media (max-width: 550px) {
+    .megumi-project-image {
+        width: 115px;
+        height: 140px;
+    }
+}
 </style>
 </head>
 
@@ -1265,12 +1306,19 @@ nav {
                     <p>✦ Click to flip ✦</p>
                 </div>
 
-                <div class="flip-card-back">
-                    <h3>My Projects</h3>
-                    <p>
-                        Mochi AI, The Last House and more creative experiments!
-                    </p>
-                </div>
+               <div class="flip-card-back projects-back">
+    <h3>My Projects</h3>
+
+    <p>
+        Mochi AI, The Last House and more creative experiments!
+    </p>
+
+    <img
+        src="megumi.png"
+        alt="Megumi Fushiguro sitting"
+        class="megumi-project-image"
+    >
+</div>
 
             </div>
         </div>
