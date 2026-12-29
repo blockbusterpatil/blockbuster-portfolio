@@ -904,11 +904,31 @@ nav {
 
 .favourites-info {
     flex: 1;
+    height: 90%;
     padding: 15px;
     background: rgba(190, 157, 103, 0.18);
     border: 1px solid #a88959;
     border-radius: 8px;
     text-align: left;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: #a88959 transparent;
+}
+
+.favourites-info::-webkit-scrollbar {
+    width: 5px;
+}
+
+.favourites-info::-webkit-scrollbar-thumb {
+    background: #a88959;
+    border-radius: 10px;
+}
+
+.favourites-info::-webkit-scrollbar-track {
+    background: transparent;
 }
 
 .favourites-info h3 {
@@ -941,7 +961,6 @@ nav {
     font-family: 'Caveat', cursive;
     font-size: 15px !important;
 }
-
 /* MOBILE */
 
 @media (max-width: 550px) {
