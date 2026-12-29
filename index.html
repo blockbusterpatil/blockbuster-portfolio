@@ -1003,8 +1003,8 @@ nav {
     right: 0;
     bottom: 0;
 
-    width: 125px;
-    height: 155px;
+    width: 155px;
+    height: 190px;
 
     object-fit: contain;
     object-position: bottom right;
@@ -1027,9 +1027,49 @@ nav {
 
 @media (max-width: 550px) {
     .megumi-project-image {
-        width: 115px;
-        height: 140px;
+        width: 135px;
+        height: 165px;
     }
+}
+    /* PROJECTS CARD */
+
+.projects-back {
+    position: absolute;
+    overflow: hidden;
+    padding-bottom: 125px;
+}
+
+.projects-intro {
+    font-family: 'Caveat', cursive;
+    font-size: 21px;
+    color: #79552f;
+    margin: 5px 0 15px;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    max-width: 100%;
+    z-index: 2;
+}
+
+.project-tags span {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: #68451f;
+    background: rgba(225, 190, 130, 0.25);
+    border: 1px solid #b89561;
+    border-radius: 20px;
+    padding: 8px 12px;
+    transition: all 0.3s ease;
+}
+
+.project-tags span:hover {
+    background: #b89561;
+    color: #fffaf0;
+    transform: translateY(-3px);
 }
 </style>
 </head>
@@ -1307,13 +1347,19 @@ nav {
                     <p>Ideas turned into reality</p>
                     <p>✦ Click to flip ✦</p>
                 </div>
-
-               <div class="flip-card-back projects-back">
+<div class="flip-card-back projects-back">
     <h3>My Projects</h3>
 
-    <p>
-        Mochi AI, The Last House and more creative experiments!
+    <p class="projects-intro">
+        Ideas turned into reality!
     </p>
+
+    <div class="project-tags">
+        <span>🤖 Mochi AI</span>
+        <span>🏚️ The Last House</span>
+        <span>🎮 Scratch Games</span>
+        <span>✨ More Creative Experiments</span>
+    </div>
 
     <img
         src="megumi.png"
